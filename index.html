@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Find your next rental home in Spain with thoughtful search and neighborhood insights."
+    />
+    <title>Casa — Find your place in Spain</title>
+    <link rel="preconnect" href="https://images.unsplash.com" />
+    <link rel="stylesheet" href="styles.css" />
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="#" aria-label="Casa home"><span class="brand-mark">c.</span> casa</a>
+      <nav class="main-nav" aria-label="Main navigation">
+        <a class="active" href="#homes">Find a home</a>
+        <a href="#neighborhood">Neighborhoods</a>
+      </nav>
+      <a class="header-link" href="#saved">♡ <span>Saved homes</span></a>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow">A better way to find home</p>
+          <h1>Your next chapter<br />starts <em>in Spain.</em></h1>
+          <p class="hero-description">
+            Find a place that fits your life, not just your budget. Explore homes and get to know the neighborhood before you move.
+          </p>
+        </div>
+        <div class="hero-stamp" aria-hidden="true">
+          <span>BUENOS</span><strong>DÍAS</strong><span>FROM SPAIN</span>
+        </div>
+        <div class="hero-search">
+          <label class="search-label" for="search">Where do you want to live?</label>
+          <div class="search-row">
+            <span class="search-icon" aria-hidden="true">⌕</span>
+            <input id="search" type="search" placeholder="Try “2 beds in Valencia under €1,200”" autocomplete="off" />
+            <button id="search-button" class="button button-dark" type="button">Find homes <span aria-hidden="true">→</span></button>
+          </div>
+          <p class="search-hint">Search a city, neighborhood, or tell us what you’re looking for.</p>
+        </div>
+      </section>
+
+      <section id="homes" class="content-section">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">A little inspiration</p>
+            <h2>Places worth coming home to</h2>
+          </div>
+          <button id="saved-toggle" class="text-button" type="button" aria-pressed="false">♡ <span>Show saved</span></button>
+        </div>
+
+        <div class="explore-layout">
+          <aside class="filters" aria-label="Search filters">
+            <div class="filter-heading"><h3>Make it yours</h3><button id="clear-filters" class="clear-button" type="button">Clear all</button></div>
+            <label class="field-label" for="city-filter">City</label>
+            <select id="city-filter">
+              <option value="">All of Spain</option>
+              <option>Barcelona</option>
+              <option>Madrid</option>
+              <option>Valencia</option>
+              <option>Seville</option>
+              <option>Málaga</option>
+              <option>Bilbao</option>
+            </select>
+
+            <label class="field-label" for="price-filter">Maximum monthly rent</label>
+            <select id="price-filter">
+              <option value="">Any price</option>
+              <option value="800">Up to €800</option>
+              <option value="1000">Up to €1,000</option>
+              <option value="1300">Up to €1,300</option>
+              <option value="1600">Up to €1,600</option>
+              <option value="2000">Up to €2,000</option>
+            </select>
+
+            <label class="field-label" for="beds-filter">Bedrooms</label>
+            <select id="beds-filter">
+              <option value="">Any</option>
+              <option value="1">1+ bedrooms</option>
+              <option value="2">2+ bedrooms</option>
+              <option value="3">3+ bedrooms</option>
+            </select>
+
+            <label class="field-label" for="sort-filter">Sort by</label>
+            <select id="sort-filter">
+              <option value="recommended">Recommended</option>
+              <option value="price-low">Price: low to high</option>
+              <option value="price-high">Price: high to low</option>
+              <option value="newest">Newest first</option>
+            </select>
+            <div class="filter-note"><span aria-hidden="true">✦</span> Thoughtful finds, updated regularly.</div>
+          </aside>
+
+          <div class="results-column">
+            <div class="results-bar">
+              <p id="results-count" aria-live="polite"></p>
+              <span class="results-location">Across Spain <span aria-hidden="true">⌄</span></span>
+            </div>
+            <div id="listings" class="listing-grid"></div>
+            <div id="empty-state" class="empty-state" hidden>
+              <span aria-hidden="true">⌂</span>
+              <h3>No homes found just yet</h3>
+              <p>Try widening your search or clearing a filter to see more places.</p>
+              <button id="empty-clear" class="button button-dark" type="button">Clear filters</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="neighborhood" class="neighborhood-section">
+        <div class="neighborhood-intro">
+          <p class="eyebrow">Beyond the front door</p>
+          <h2>Get to know<br />your <em>neighborhood.</em></h2>
+          <p>Rent is only one part of the picture. See what everyday life could look like in the places you’re considering.</p>
+          <label class="field-label" for="insight-city">Explore a city</label>
+          <select id="insight-city">
+            <option>Valencia</option>
+            <option>Madrid</option>
+            <option>Barcelona</option>
+            <option>Seville</option>
+            <option>Málaga</option>
+            <option>Bilbao</option>
+          </select>
+        </div>
+        <div class="insight-card">
+          <div class="insight-top">
+            <div><p class="eyebrow">A feel for the city</p><h3 id="insight-name">Valencia</h3></div>
+            <span class="sun-icon" aria-hidden="true">☼</span>
+          </div>
+          <p id="insight-summary" class="insight-summary"></p>
+          <div class="insight-stats">
+            <div><span>Typical 2-bed rent</span><strong id="insight-rent"></strong></div>
+            <div><span>Sunny days / year</span><strong id="insight-sun"></strong></div>
+            <div><span>Getting around</span><strong id="insight-transit"></strong></div>
+          </div>
+          <div class="neighborhood-tags"><span id="insight-tag-one"></span><span id="insight-tag-two"></span><span id="insight-tag-three"></span></div>
+          <p class="data-note">Listings and city figures are illustrative examples, not live market data.</p>
+        </div>
+        <div class="map-art" aria-label="Illustration of a Spanish city">
+          <span class="map-water">VIDA ESPAÑOLA</span>
+          <span class="map-city"><span id="map-city-name">VALENCIA</span><i></i></span>
+          <span class="map-road road-one"></span><span class="map-road road-two"></span>
+          <span class="map-leaf leaf-one">✳</span><span class="map-leaf leaf-two">✳</span>
+        </div>
+      </section>
+    </main>
+    <footer><a class="brand" href="#"><span class="brand-mark">c.</span> casa</a><p>Made for finding a place to call home in Spain.</p><span>Listing examples for demonstration</span></footer>
+  </body>
+</html>
