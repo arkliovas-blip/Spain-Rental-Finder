@@ -200,6 +200,7 @@ function renderListings() {
 function renderInsights(city) {
   const insight = cityInsights[city] || cityInsights.Valencia;
   document.querySelector("#insight-name").textContent = city;
+  document.querySelector("#map-city-name").textContent = city.toUpperCase();
   document.querySelector("#insight-summary").textContent = insight.summary;
   document.querySelector("#insight-rent").textContent = insight.rent;
   document.querySelector("#insight-sun").textContent = insight.sun;
